@@ -1,0 +1,92 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.card {
+  display: flex;
+  background: white;
+  width: 900px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.card-left {
+  width: 45%;
+  padding: 20px;
+}
+
+.card-left img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.thumbnails img {
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.thumbnails img:hover {
+  border: 2px solid #007bff;
+}
+
+.card-right {
+  width: 55%;
+  padding: 25px;
+}
+
+.rating {
+  color: #f39c12;
+  margin: 10px 0;
+}
+
+.price {
+  font-size: 24px;
+  color: #e63946;
+  font-weight: bold;
+}
+
+.desc {
+  margin: 15px 0;
+  color: #555;
+}
+
+.btn {
+  padding: 12px 18px;
+  border: none;
+  cursor: pointer;
+  margin-right: 10px;
+  border-radius: 6px;
+  background: #ff9900;
+  color: white;
+}
+
+.btn.buy {
+  background: #232f3e;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #007bff;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}

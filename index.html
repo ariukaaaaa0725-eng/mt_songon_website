@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shine. — online shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --accent:#e94560;
+    --gold:#f5a623;
+    --primary:#1a1a2e;
+    --surface:#ffffff;
+    --surface2:#f7f6f3;
+    --border:#e8e6e0;
+    --text:#1a1a2e;
+    --muted:#888;
+    --badge-bg:#fff0f3;
+    --badge-txt:#c0392b;
+  }
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+
+  
+  /* TOPBAR */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:#fff;z-index:50}
+  .logo{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:-0.5px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:1.75rem;font-size:13px;color:var(--muted)}
+  .nav-links a{cursor:pointer;transition:color 0.2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-icons{display:flex;gap:10px;align-items:center}
+  .icon-btn{cursor:pointer;padding:7px;border-radius:8px;border:0.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background 0.2s;position:relative}
+  .icon-btn:hover{background:var(--surface2)}
+  .cart-count{position:absolute;top:-5px;right:-5px;background:var(--accent);color:#fff;font-size:9px;font-weight:600;width:17px;height:17px;border-radius:50%;display:none;align-items:center;justify-content:center}
+
+  /* MAIN */
+  .main{max-width:960px;margin:0 auto;padding:2rem}
+
+  /* HERO */
+  .hero{background:var(--surface2);border-radius:18px;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;border:0.5px solid var(--border)}
+  .hero-text h1{font-family:'Playfair Display',serif;font-size:34px;line-height:1.2;margin-bottom:10px}
+  .hero-text h1 em{color:var(--accent);font-style:normal}
+  .hero-text p{font-size:14px;color:var(--muted);margin-bottom:1.5rem;max-width:300px;line-height:1.7}
+  .btn-primary{background:var(--accent);color:#fff;border:none;padding:11px 26px;border-radius:30px;font-size:14px;font-weight:500;cursor:pointer;transition:opacity 0.2s;font-family:'DM Sans',sans-serif}
+  .btn-primary:hover{opacity:0.88}
+  .hero-visual{font-size:90px;line-height:1}
+  .badge{display:inline-block;background:var(--badge-bg);color:var(--badge-txt);font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+
+  /* CATEGORIES */
+  .cats{display:flex;gap:8px;margin-bottom:1.75rem;flex-wrap:wrap}
+  .cat{padding:7px 18px;border-radius:20px;font-size:12px;font-weight:500;border:0.5px solid var(--border);cursor:pointer;background:var(--surface);color:var(--muted);transition:all 0.2s;font-family:'DM Sans',sans-serif}
+  .cat.active,.cat:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* SECTION */
+  .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+  .section-header h2{font-family:'Playfair Display',serif;font-size:20px}
+  .view-all{font-size:12px;color:var(--muted);cursor:pointer}
+  .view-all:hover{color:var(--text)}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .card{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform 0.18s;position:relative}
+  .card:hover{transform:translateY(-4px)}
+  .card-img{background:var(--surface2);height:150px;display:flex;align-items:center;justify-content:center;font-size:58px}
+  .card-body{padding:10px 14px 14px}
+  .card-body h3{font-size:13px;font-weight:500;margin-bottom:4px}
+  .card-body .stars{font-size:11px;color:var(--gold);margin-bottom:6px}
+  .card-body .price{font-size:15px;font-weight:600;color:var(--accent)}
+  .card-body .original{font-size:11px;color:var(--muted);text-decoration:line-through;margin-left:6px}
+  .card-add{position:absolute;bottom:14px;right:14px;background:var(--accent);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.15s;line-height:1}
+  .card-add:hover{transform:scale(1.15)}
+  .discount{position:absolute;top:9px;left:9px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px}
+
+  /* CART PANEL */
+  .cart-panel{position:fixed;top:0;right:0;width:320px;height:100vh;background:#fff;border-left:0.5px solid var(--border);padding:1.5rem;transform:translateX(100%);transition:transform 0.3s ease;z-index:100;overflow-y:auto;box-shadow:-4px 0 20px rgba(0,0,0,0.06)}
+  .cart-panel.open{transform:translateX(0)}
+  .cart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+  .cart-header h2{font-family:'Playfair Display',serif;font-size:20px}
+  .cart-close{font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+  .cart-close:hover{color:var(--text)}
+  .cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border);font-size:13px;align-items:center}
+  .cart-item-icon{font-size:28px;width:46px;height:46px;background:var(--surface2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cart-item-info{flex:1}
+  .cart-item-name{font-weight:500;margin-bottom:3px}
+  .cart-item-price{color:var(--accent)}
+  .cart-remove{color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:4px}
+  .cart-remove:hover{color:var(--accent)}
+  .cart-total{margin-top:1.25rem;font-size:14px;display:flex;justify-content:space-between;font-weight:600;padding-top:0.5rem}
+  .checkout-btn{width:100%;margin-top:1rem;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:30px;font-size:14px;font-weight:500;cursor:pointer;transition:opacity 0.2s;font-family:'DM Sans',sans-serif}
+  .checkout-btn:hover{opacity:0.88}
+  .empty-cart{text-align:center;color:var(--muted);padding:3rem 0;font-size:13px;line-height:2}
+
+  /* OVERLAY */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:90;display:none}
+  .overlay.show{display:block}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--primary);color:#fff;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:500;transition:transform 0.3s ease;z-index:200;white-space:nowrap;pointer-events:none}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2rem;font-size:12px;color:var(--muted);border-top:0.5px solid var(--border);margin-top:3rem}
+
+  @media(max-width:600px){
+    .nav-links{display:none}
+    .hero{flex-direction:column;gap:1rem}
+    .hero-visual{font-size:60px}
+    .cart-panel{width:100vw}
+    .main{padding:1rem}
+    .topbar{padding:1rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo">shi<span>n</span>e.</div>
+
+  <nav class="nav-links">
+    <a>home</a>
+    <a>new arrivals</a>
+    <a>sale</a>
+    <a>about</a>
+  </nav>
+
+  <div class="nav-icons">
+    <!-- LOGIN BUTTON ADDED -->
+    <a href="components/auth/auth.html" class="icon-btn">Нэвтрэх</a>
+
+    <div class="icon-btn" id="cart-btn">🛒
+      <span class="cart-count" id="cart-badge">0</span>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="badge">✦ new season drop</div>
+      <h1>Style meets<br><em>confidence</em>.</h1>
+      <p>Handpicked collections for every occasion. Free shipping on orders over $50.</p>
+      <button class="btn-primary">shop now →</button>
+    </div>
+    <div class="hero-visual">👜</div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="cats" id="cats">
+    <button class="cat active" data-cat="all">all</button>
+    <button class="cat" data-cat="bags">bags</button>
+    <button class="cat" data-cat="shoes">shoes</button>
+    <button class="cat" data-cat="accessories">accessories</button>
+    <button class="cat" data-cat="clothing">clothing</button>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section-header">
+    <h2>featured products</h2>
+    <span class="view-all">view all →</span>
+  </div>
+  <div class="grid" id="products-grid"></div>
+
+</main>
+
+<!-- CART PANEL -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h2>your cart</h2>
+    <span class="cart-close" id="cart-close">✕</span>
+  </div>
+  <div id="cart-items"></div>
+</aside>
+
+<footer>© 2026 shine. — all rights reserved</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Detail</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f3f3f3;
+  margin:0;
+  padding:0;
+}
+
+/* HEADER */
+.header{
+  background:#131921;
+  color:white;
+  padding:15px 30px;
+  font-weight:bold;
+  font-size:18px;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  background:white;
+  display:flex;
+  gap:40px;
+  padding:30px;
+  border-radius:10px;
+}
+
+/* LEFT IMAGE */
+.image-box{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f7f7f7;
+  border-radius:10px;
+  font-size:120px;
+  height:400px;
+}
+
+/* RIGHT INFO */
+.info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.title{
+  font-size:26px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.category{
+  color:#555;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.stars{
+  color:#f5a623;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:28px;
+  color:#b12704;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#777;
+  font-size:14px;
+  margin-left:10px;
+}
+
+.desc{
+  color:#444;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:auto;
+}
+
+.btn{
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.add{
+  background:#ffd814;
+}
+
+.buy{
+  background:#ffa41c;
+}
+
+.btn:hover{
+  opacity:0.9;
+}
+
+/* BACK BUTTON */
+.back{
+  margin:20px;
+  display:inline-block;
+  color:#333;
+  text-decoration:none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">🛒 shine. shop</div>
+
+<a class="back" href="index.html">← Back to shop</a>
+
+<div id="product"></div>
+
+<script>
+const products = [
+  {id:1, name:'Sunset Tote', cat:'bags', icon:'👜', price:89, old:120},
+  {id:2, name:'Runner X Pro', cat:'shoes', icon:'👟', price:135},
+  {id:3, name:'Gold Hoop Set', cat:'accessories', icon:'💍', price:42, old:60},
+  {id:4, name:'Linen Blazer', cat:'clothing', icon:'🧥', price:195, old:240},
+  {id:5, name:'Mini Crossbody', cat:'bags', icon:'👛', price:67},
+  {id:6, name:'Platform Heel', cat:'shoes', icon:'👠', price:110, old:150},
+  {id:7, name:'Silk Scarf', cat:'accessories', icon:'🧣', price:55},
+  {id:8, name:'Crop Cardigan', cat:'clothing', icon:'🧶', price:78, old:100},
+];
+
+const id = new URLSearchParams(window.location.search).get("id");
+const product = products.find(p => p.id == id);
+
+const el = document.getElementById("product");
+
+if(product){
+  el.innerHTML = `
+    <div class="container">
+
+      <div class="image-box">
+        ${product.icon}
+      </div>
+
+      <div class="info">
+        <div class="title">${product.name}</div>
+
+        <div class="category">Category: ${product.cat}</div>
+
+        <div class="stars">★★★★★ (4.8)</div>
+
+        <div class="price">
+          $${product.price}
+          ${product.old ? `<span class="old-price">$${product.old}</span>` : ''}
+        </div>
+
+        <div class="desc">
+          High quality premium product made for modern lifestyle.
+          Stylish, comfortable and affordable — perfect for everyday use.
+        </div>
+
+        <div class="buttons">
+          <button class="btn add" onclick="alert('Added to cart!')">
+            🛒 Add to Cart
+          </button>
+
+          <button class="btn buy" onclick="alert('Redirecting to checkout...')">
+            ⚡ Buy Now
+          </button>
+        </div>
+      </div>
+
+    </div>
+  `;
+}else{
+  el.innerHTML = "<h2 style='text-align:center'>Product not found</h2>";
+}
+</script>
+
+</body>
+</html>
